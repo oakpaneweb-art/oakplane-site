@@ -239,6 +239,18 @@
 
   /* ----- concept project illustrations ------------------------ */
   var PROJECTS = {
+    revolution: {
+      name: 'Marta Caras Lindas \u00b7 Revolution Chef', type: 'Healthy food programmes & mentoring', file: 'revolution-chef.exe', live: true,
+      img: 'assets/revolution-chef.jpg', url: 'https://www.revolutionchef.pt/',
+      text: 'A bilingual website for Marta Caras Lindas\'s Revolution Chef brand, which promotes healthy, natural eating through food programmes and mentoring. It includes a working online shop and a bold, colourful design that fits the brand\'s personality.',
+      tags: ['Online store', 'Bilingual PT/EN', 'Programmes & mentoring', 'Client project']
+    },
+    portfolio: {
+      name: 'Pedro Vasconcelos', type: 'Personal portfolio & blog', file: 'pvasconcelos.exe', live: true,
+      img: 'assets/pvasconcelos.jpg', url: 'https://pvasconcelos.dev/',
+      text: 'My personal portfolio and blog, presenting my academic background and my story. It is built to help future clients, university peers and internship opportunities get to know me.',
+      tags: ['Portfolio', 'Blog', 'Personal brand']
+    },
     cafe: {
       name: 'Brew & Bloom', type: 'Neighbourhood café & florist', file: 'brew-and-bloom.exe',
       text: 'A warm one-page site with the menu, opening hours and a map. A reservation form sends each booking straight to the owner\'s inbox.',
@@ -259,6 +271,7 @@
     }
   };
   function mock(kind) {
+    if (PROJECTS[kind].img) return '<img src="' + PROJECTS[kind].img + '" alt="" width="1200" height="750">';
     var c = PROJECTS[kind].colors, bg = c[0], ac = c[1], dk = c[2];
     var s = '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
       '<rect width="320" height="200" fill="' + bg + '"/>' +
@@ -295,7 +308,9 @@
     if (!dlg || !p) return;
     $('#pd-file').textContent = p.file;
     $('#pd-thumb').innerHTML = mock(key);
-    $('#pd-thumb').setAttribute('aria-label', 'Preview illustration of the ' + p.name + ' concept site');
+    $('#pd-thumb').setAttribute('aria-label', p.live ? 'Screenshot of the ' + p.name + ' website' : 'Preview illustration of the ' + p.name + ' concept site');
+    var stamp = $('#pd-stamp'); if (stamp) stamp.textContent = p.live ? 'Live site' : 'Concept project';
+    var visit = $('#pd-visit'); if (visit) { if (p.live && p.url) { visit.href = p.url; visit.hidden = false; } else { visit.hidden = true; visit.removeAttribute('href'); } }
     $('#pd-title').textContent = p.name;
     $('#pd-type').textContent = p.type;
     $('#pd-text').textContent = p.text;
