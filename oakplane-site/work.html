@@ -39,12 +39,13 @@
   <div class="win-body">
     <p class="kicker">Portfolio</p>
     <h1 id="h-work">My files.</h1>
-    <p class="lead">Real client projects will appear here as they launch.</p>
-    <div style="margin-top:40px;display:grid;justify-items:center;gap:16px;text-align:center">
-      <svg class="ico" style="width:96px;height:96px" aria-hidden="true" focusable="false"><use href="#i-work"/></svg>
-      <h3 style="margin:0">Projects loading...</h3>
-      <div class="pbar" aria-hidden="true" style="width:min(360px,100%);margin:0"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-      <p style="margin:0">My first projects are on the way. This page will fill up as I finish them.</p>
+    <p class="lead">Two real, live websites come first, followed by concept projects for imaginary businesses made to show how I work. More client projects will appear here as they launch.</p>
+    <div class="folders" style="margin-top:50px">
+      <button class="folder" type="button" data-project="revolution" aria-haspopup="dialog"><span class="thumb"><img src="assets/revolution-chef.jpg" width="1200" height="750" loading="lazy" alt="Screenshot of the Marta Caras Lindas Revolution Chef website"></span><span class="folder-name">Revolution Chef</span><span class="folder-meta">Healthy food &amp; mentoring <b class="stamp">Live</b></span></button>
+      <button class="folder" type="button" data-project="portfolio" aria-haspopup="dialog"><span class="thumb"><img src="assets/pvasconcelos.jpg" width="1200" height="750" loading="lazy" alt="Screenshot of the Pedro Vasconcelos personal portfolio website"></span><span class="folder-name">Pedro Vasconcelos</span><span class="folder-meta">Personal portfolio &amp; blog <b class="stamp">Live</b></span></button>
+      <button class="folder" type="button" data-project="cafe" aria-haspopup="dialog"><span class="thumb" data-mock="cafe" role="img" aria-label="Preview illustration of the Brew &amp; Bloom concept site"></span><span class="folder-name">Brew &amp; Bloom</span><span class="folder-meta">Caf&eacute; &amp; florist <b class="stamp">Concept</b></span></button>
+      <button class="folder" type="button" data-project="physio" aria-haspopup="dialog"><span class="thumb" data-mock="physio" role="img" aria-label="Preview illustration of the Peak Physio concept site"></span><span class="folder-name">Peak Physio</span><span class="folder-meta">Physiotherapy clinic <b class="stamp">Concept</b></span></button>
+      <button class="folder" type="button" data-project="verde" aria-haspopup="dialog"><span class="thumb" data-mock="verde" role="img" aria-label="Preview illustration of the Studio Verde concept site"></span><span class="folder-name">Studio Verde</span><span class="folder-meta">Architecture studio <b class="stamp">Concept</b></span></button>
     </div>
   </div>
 </section>
@@ -84,11 +85,11 @@
       <form method="dialog"><button class="x" aria-label="Close">X</button></form></div>
     <div class="win-body">
       <div class="thumb" id="pd-thumb" role="img"></div>
-      <div class="pd-head"><h2 id="pd-title"></h2><b class="stamp">Concept project</b></div>
+      <div class="pd-head"><h2 id="pd-title"></h2><b class="stamp" id="pd-stamp">Concept project</b></div>
       <p class="pd-type" id="pd-type"></p>
       <p id="pd-text"></p>
       <ul class="tags" id="pd-tags"></ul>
-      <div class="btn-row"><a class="btn" href="contact.html#message"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Want a site like this?</a></div>
+      <div class="btn-row"><a class="btn" id="pd-visit" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-work"/></svg>Visit live site</a><a class="btn" href="contact.html#message"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Want a site like this?</a></div>
     </div>
   </div>
 </dialog>
